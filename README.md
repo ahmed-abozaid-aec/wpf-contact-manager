@@ -7,11 +7,11 @@
 
 A WPF desktop app for managing contacts: a list beside an add and edit form, with field validation and a local JSON file.
 
-*Individual project. KAITECH BIM Application Development, WPF assignment A08. The interface is in Arabic.*
+*Individual project. KAITECH BIM Application Development, WPF assignment A08.*
 
-![Adding, editing, updating and deleting a contact, then the validation messages and Clear](evidence/screenshots/contact-manager-demo.gif)
+![Adding and updating a contact, deleting one after a confirmation, then a validation message and Clear](evidence/screenshots/contact-manager-demo.gif)
 
-*The same demo as a [22-second video](evidence/demo/contact-manager-demo.mp4).*
+*The same demo as a [24-second video](evidence/demo/contact-manager-demo.mp4). Case study: [portfolio page](https://ahmed20abozaid24-sudo.github.io/contact-manager/).*
 
 ## The problem
 
@@ -22,18 +22,11 @@ The assignment: build a small desktop app that keeps a list of contacts, lets th
 - Shows the contacts in a read-only grid, with a live count under it.
 - Adds a contact from the form: name, email, phone and an optional address.
 - Fills the form with a **copy** of the selected row. The list changes only when Update is pressed.
-- Deletes the selected contact. Update and Delete are disabled until a row is selected.
+- Deletes the selected contact, after a question with the contact's name. Update and Delete are disabled until a row is selected.
 - Checks name, email and phone, and shows the reason under each field.
 - Saves the whole list to a JSON file after every change and loads it on the next start.
 
 ![The Contact Manager window with six sample contacts](evidence/screenshots/contact-manager-window.png)
-
-| On screen (Arabic) | Meaning |
-|---|---|
-| قائمة جهات الاتصال · بيانات جهة الاتصال | Contact list · Contact details |
-| الاسم · البريد الإلكتروني · الهاتف · العنوان (اختياري) | Name · Email · Phone · Address (optional) |
-| إضافة · تحديث · حذف · تفريغ الحقول | Add · Update · Delete · Clear fields |
-| عدد جهات الاتصال: 6 | Number of contacts: 6 |
 
 ## Edit a copy, not the row
 
@@ -43,12 +36,12 @@ Selecting a row puts a copy of the contact in the form. Typing changes only the 
 
 ## Validation
 
-| Field | Rule | Message on screen | Meaning |
-|---|---|---|---|
-| Name | Required, at least 2 characters after trimming | الاسم مطلوب · الاسم يجب ألا يقل عن حرفين | Name is required · at least two characters |
-| Email | Required, text@text.text with no spaces | البريد الإلكتروني مطلوب · صيغة البريد الإلكتروني غير صحيحة | Email is required · email format is not valid |
-| Phone | Required, 7 to 15 characters: digits, `+`, `-` or spaces | رقم الهاتف مطلوب · رقم الهاتف غير صحيح (أرقام فقط، 7-15 خانة) | Phone is required · phone is not valid (digits only, 7–15 characters) |
-| Address | Optional, no rule | — | — |
+| Field | Rule | Message on screen |
+|---|---|---|
+| Name | Required, at least 2 characters after trimming | Name is required · Name must be at least 2 characters |
+| Email | Required, text@text.text with no spaces | Email is required · Email format is not valid |
+| Phone | Required, 7 to 15 characters: digits, `+`, `-` or spaces | Phone is required · Use 7 to 15 characters: digits, +, - or spaces |
+| Address | Optional, no rule | — |
 
 The messages stay hidden on a fresh or cleared form. They appear as soon as the user types, or presses Add or Update. Add and Update check the whole form first and change nothing if a field is wrong.
 
@@ -72,13 +65,13 @@ The contacts are saved to `Data/contacts.json` beside the program, as an indente
 
 - The `Data` folder is created at start if it is missing.
 - The file is written after each successful Add, Update and Delete, and read once when the window opens.
-- A missing or empty file starts an empty list.
+- A missing or empty file starts an empty list. A damaged file does too, with a warning on screen, and a copy of the damaged file is kept.
 
 ## Architecture (MVVM)
 
 ```mermaid
 flowchart LR
-    V["MainWindow.xaml<br/>DataGrid, form, buttons"] -- "bindings and commands" --> VM["MainViewModel<br/>list, selection, edit copy,<br/>validation, 4 commands"]
+    V["MainWindow.xaml<br/>DataGrid, form, buttons"] -- "bindings and commands" --> VM["MainViewModel<br/>list, selection, edit copy,<br/>validation, 6 commands"]
     VM -- "IContactRepository" --> R["JsonContactRepository<br/>Load / Save"]
     R --> F[("Data/contacts.json")]
 ```
@@ -93,18 +86,15 @@ flowchart LR
 ## How it is checked
 
 - Builds with 0 warnings and 0 errors (.NET Framework 4.8, Debug).
-- A small test program drives the real `MainViewModel` from the built app: 13 checks, all passing. They cover the first start, every validation message, the phone and name edge cases, Add, the edit copy, Update, Delete, Clear and reopening.
-- A second run uses the real `JsonContactRepository`: the file is written on the first Add, the same contacts and IDs come back on the next start, and a damaged file opens as an empty list.
+- A small test program drives the real `MainViewModel` from the built app: 14 checks, all passing. They cover the first start, every validation message, the phone and name edge cases, Add, the edit copy, Update, Delete (the question, Cancel and confirm), Clear and reopening.
+- A second run uses the real `JsonContactRepository`: the file is written on the first Add, the same contacts and IDs come back on the next start, and a damaged file opens as an empty list with a warning and a kept copy.
 - Every image above was captured from the running app, with invented sample data.
 
 ## Limits
 
 - One user, one local file. No search, filter, import or export, and no duplicate check.
-- Delete has no confirmation step.
-- A damaged JSON file loads as an empty list without a message, and the next save replaces it.
-- The interface is Arabic in a left-to-right window, so some brackets and full stops appear on the wrong side.
-- At the minimum window size (820 × 520) the lower buttons are cut off.
-- The phone message says "digits only", but the rule also accepts `+`, `-` and spaces.
+- Delete cannot be undone after it is confirmed.
+- Only a damaged file is handled. A file that is locked or cannot be written is not.
 
 ---
 
