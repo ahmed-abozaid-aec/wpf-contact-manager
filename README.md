@@ -4,7 +4,7 @@
 ![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?style=flat-square)
 ![WPF / MVVM](https://img.shields.io/badge/WPF-MVVM-5C2D91?style=flat-square)
 ![Material Design in XAML](https://img.shields.io/badge/UI-Material%20Design%20in%20XAML-1565C0?style=flat-square)
-![Tests: 60 passing](https://img.shields.io/badge/MSTest-60%20passing-2E7D32?style=flat-square)
+![Tests: 74 passing](https://img.shields.io/badge/MSTest-74%20passing-2E7D32?style=flat-square)
 
 A WPF desktop app for managing contacts: a searchable list beside an add and edit form, with field validation and a local JSON file that is saved safely.
 
@@ -26,6 +26,8 @@ The assignment: build a small desktop app that keeps a list of contacts, lets th
 - Fills the form with a **copy** of the selected row. The list changes only when Update is pressed.
 - Asks first when the email or phone already belongs to another contact.
 - Deletes the selected contact, after a question with the contact's name.
+- Never drops changes in the form without a question: picking another row or closing the window asks first.
+- Keys: Ctrl+F to search, Esc to clear the form, Delete to delete (it still asks first).
 - Checks name, email and phone, and shows the reason under each field.
 - Saves the whole list after every change, through a temporary file, and loads it on the next start.
 
@@ -58,11 +60,13 @@ Delete asks first, with the contact's name. Cancel keeps everything as it was.
 
 An email or phone that is already in the list also makes the app ask, because it may be the same person. Update asks only about a value that changed.
 
+Picking another row while the form holds unsaved changes asks "Discard your changes?", and Cancel keeps the form and the row; closing the window asks too. Clear fields and Esc drop changes on purpose, without a question.
+
 ![Left: the question "Omar Nabil has the same email" with Cancel and Add anyway. Right: the red message "Not saved" while the file is locked](evidence/screenshots/contact-manager-duplicate-and-locked.png)
 
 ## Search
 
-The box above the list filters as you type, and the count shows how many rows are visible. A row that the search hides is let go, so the form never edits something you cannot see.
+The box above the list filters as you type, and the count shows how many rows are visible. A row that the search hides is let go, so the form never edits something you cannot see. If that row holds unsaved changes, it stays in the list until they are saved or cleared.
 
 ![Search "cairo": three of six contacts shown](evidence/screenshots/contact-manager-search.png)
 
@@ -100,7 +104,7 @@ flowchart LR
     R --> F[("contacts.json<br/>in LOCALAPPDATA")]
 ```
 
-- **View.** The window's code-behind only builds the view model with its repository and sets the `DataContext`. Every button is bound to a command.
+- **View.** The window's code-behind only builds the view model with its repository and sets the `DataContext`; its only other code puts the cursor in the search box for Ctrl+F and hands the closing of the window to the view model. Every button is bound to a command.
 - **View model.** `MainViewModel` holds an `ObservableCollection<Contact>` with a filtered view for the grid, the selected contact, the separate edit copy, the field errors and the open question.
 - **Rules.** `ContactRules` holds the checks, the trimming, the search match and the duplicate test, with no state, so they are easy to test.
 - **Commands.** A `RelayCommand` with a `CanExecute` rule enables Update and Delete only while a row is selected.
@@ -110,10 +114,11 @@ flowchart LR
 ## How it is checked
 
 - Builds with 0 warnings and 0 errors (.NET Framework 4.8, Debug).
-- An MSTest project runs **60 test cases, all passing**:
+- An MSTest project runs **74 test cases, all passing**:
   - the rules: every message and the edges (6 and 16 digits rejected, 7 and 15 accepted), trimming and search;
-  - the view model with an in-memory store that can be told to fail: Add, the edit copy, Update, Delete with Cancel and confirm, duplicates, search, and failed saves that leave the list and the form as they were;
+  - the view model with an in-memory store that can be told to fail: Add, the edit copy, Update, Delete with Cancel and confirm, duplicates, search, failed saves that leave the list and the form as they were, and the question before unsaved changes are lost;
   - the JSON store with real files in a new temporary folder per test: locked file, read-only file, a folder that cannot be made, damaged files, a half-written temporary file, and the older file copied once.
+- A second script drives the real app with real key presses: the keys, the unsaved-changes question (another row, a search, closing the window) and the safety net for unexpected errors, **25 of 25 checks**.
 - Every image above was captured from the running app, driven by UI Automation, with invented sample data in a temporary folder.
 
 ## Limits
