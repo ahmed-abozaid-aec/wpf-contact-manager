@@ -12,6 +12,8 @@ A WPF desktop app for managing contacts: a searchable list beside an add and edi
 
 ![Adding and updating a contact, deleting one after a confirmation, a validation message, Clear and a search](evidence/screenshots/contact-manager-demo.gif)
 
+**[Watch the full walkthrough on YouTube](https://youtu.be/Wd2A4E68C3Q)** (1:45, 4K, silent, with on-screen captions).
+
 *The same demo as a [26-second video](evidence/demo/contact-manager-demo.mp4). Case study: [portfolio page](https://ahmed20abozaid24-sudo.github.io/contact-manager/).*
 
 ## The problem
