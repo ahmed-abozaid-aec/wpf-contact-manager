@@ -14,7 +14,7 @@ A WPF desktop app for managing contacts: a searchable list beside an add and edi
 
 **[Watch the full walkthrough on YouTube](https://youtu.be/Wd2A4E68C3Q)** (1:45, 4K, silent, with on-screen captions).
 
-*The same demo as a [26-second video](evidence/demo/contact-manager-demo.mp4). Case study: [portfolio page](https://ahmed20abozaid24-sudo.github.io/contact-manager/).*
+*The same demo as a [26-second video](evidence/demo/contact-manager-demo.mp4). Case study: [portfolio page](https://ahmed-abozaid-aec.github.io/contact-manager/).*
 
 ## The problem
 
@@ -131,4 +131,4 @@ flowchart LR
 
 ---
 
-[Ahmed Abozaid](https://github.com/ahmed20abozaid24-sudo) · BIM Developer · [Portfolio](https://ahmed20abozaid24-sudo.github.io/) · Project documentation only. Source code is not included.
+[Ahmed Abozaid](https://github.com/ahmed-abozaid-aec) · BIM Developer · [Portfolio](https://ahmed-abozaid-aec.github.io/) · Project documentation only. Source code is not included.
