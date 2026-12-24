@@ -12,9 +12,11 @@ A WPF desktop app for managing contacts: a searchable list beside an add and edi
 
 ![Adding and updating a contact, deleting one after a confirmation, a validation message, Clear and a search](evidence/screenshots/contact-manager-demo.gif)
 
-**[Watch the full walkthrough on YouTube](https://youtu.be/Wd2A4E68C3Q)** (1:45, 4K, silent, with on-screen captions).
+**[▶ Watch the 2-minute walkthrough on YouTube](https://youtu.be/Wd2A4E68C3Q)**: add, edit, the question before unsaved changes are lost, delete, validation, a duplicate email, search and a locked file.
 
-*The same demo as a [26-second video](evidence/demo/contact-manager-demo.mp4). Case study: [portfolio page](https://ahmed-abozaid-aec.github.io/contact-manager/).*
+**[Read the full case study](https://ahmed-abozaid-aec.github.io/contact-manager/)** on the portfolio website.
+
+*Short version: [26-second demo clip](evidence/demo/contact-manager-demo.mp4).*
 
 ## The problem
 
